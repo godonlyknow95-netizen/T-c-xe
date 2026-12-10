@@ -14,8 +14,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.7'
-      - run: gradle assembleDebug
+      - run: unzip -oq TocDoXe.zip
+      - run: gradle -p TocDoXe assembleDebug
       - uses: actions/upload-artifact@v6
         with:
           name: TocDoXe-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: TocDoXe/app/build/outputs/apk/debug/app-debug.apk
